@@ -1,32 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-ui="liquid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NexGen ADPS License (Version 1.0)">
+  <meta name="theme-color" content="#0a0f1d">
   <title>NexGen ADPS License (Version 1.0) | NexGen Corp.</title>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0a0f1d;
       --panel: rgba(17,24,39,0.72);
+      --panel-solid: #111827;
       --text: #e5e7eb;
       --muted: #94a3b8;
       --line: rgba(148,163,184,0.2);
       --accent: #60a5fa;
+      --green: #22c55e;
       --shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --panel: rgba(255,255,255,0.88);
+      --panel-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(71,85,105,0.2);
+      --accent: #1d4ed8;
+      --green: #15803d;
+      --shadow: 0 20px 50px rgba(15,23,42,0.1);
+    }
+    [data-ui="monochrome"] {
+      --bg: #000;
+      --panel: rgba(17,17,17,0.92);
+      --panel-solid: #111;
+      --text: #f5f5f5;
+      --muted: #cbd5e1;
+      --line: rgba(255,255,255,0.22);
+      --accent: #fff;
+      --green: #e5e7eb;
+    }
+    [data-theme="light"][data-ui="monochrome"] {
+      --bg: #fff;
+      --panel: rgba(245,245,245,0.95);
+      --panel-solid: #f5f5f5;
+      --text: #111;
+      --muted: #444;
+      --line: rgba(0,0,0,0.2);
+      --accent: #111;
+      --green: #333;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      width: 250px;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 8px 34px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+    .brand-mark {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--green);
+      color: #020617;
+      font-size: .75rem;
+    }
+    .nav-label {
+      margin: 0 10px 10px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .nav { display: grid; gap: 7px; }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav a:hover, .nav a[aria-current="page"] {
+      color: var(--text);
+      background: rgba(96,165,250,.12);
+      border-color: var(--line);
+    }
+    .nav-icon { width: 20px; text-align: center; color: var(--green); }
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 14px 10px 4px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
     .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
+      width: min(calc(100% - 250px), 1000px);
+      margin: 0 0 0 250px;
+      padding: 48px clamp(22px, 5vw, 70px) 64px;
     }
     .panel {
       background: var(--panel);
@@ -42,9 +141,49 @@
     p, li { font-size: 1rem; }
     ul { padding-left: 20px; }
     a { color: var(--accent); }
+    [data-ui="static"] .panel, [data-ui="static"] .sidebar {
+      background: var(--panel-solid);
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    [data-ui="static"] .panel { border-radius: 10px; }
+    @media (max-width: 760px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { margin-bottom: 18px; }
+      .sidebar-foot { margin-top: 14px; }
+      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .container {
+        width: 100%;
+        margin: 0;
+        padding: 28px 18px 48px;
+      }
+    }
+    @media (max-width: 380px) {
+      .nav { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <aside class="sidebar" aria-label="Main sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">N·E·X</span>NexGen Corp.</a>
+    <p class="nav-label">Navigation</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+      <a href="about.html"><span class="nav-icon" aria-hidden="true">◉</span>About</a>
+      <a href="contact.html"><span class="nav-icon" aria-hidden="true">✉</span>Contact</a>
+      <a href="updates.html"><span class="nav-icon" aria-hidden="true">↻</span>Updates</a>
+      <a href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</a>
+      <a href="license.html" aria-current="page"><span class="nav-icon" aria-hidden="true">©</span>Open Source Licenses</a>
+    </nav>
+    <div class="sidebar-foot">NexGen Corp. &bull; 2026</div>
+  </aside>
   <main class="container">
     <div class="panel">
       <p class="meta">Open Source Licenses</p>
@@ -89,5 +228,27 @@
       <p>IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW, SHALL NEXGEN CORP. OR ANY CONTRIBUTOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF THIS LICENSE OR OUT OF THE USE OR INABILITY TO USE THE WORK.</p>
     </div>
   </main>
+  <script>
+    (() => {
+      const key = 'nexgen-site-preferences-v1';
+      const valid = { theme: ['dark', 'light'], ui: ['liquid', 'static', 'monochrome'] };
+
+      function applyPreferences() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}');
+          document.documentElement.dataset.theme = valid.theme.includes(saved.theme) ? saved.theme : 'dark';
+          document.documentElement.dataset.ui = valid.ui.includes(saved.ui) ? saved.ui : 'liquid';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.ui = 'liquid';
+        }
+      }
+
+      applyPreferences();
+      window.addEventListener('storage', (event) => {
+        if (event.key === key || event.key === null) applyPreferences();
+      });
+    })();
+  </script>
 </body>
 </html>
